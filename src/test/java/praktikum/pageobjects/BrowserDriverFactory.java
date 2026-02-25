@@ -13,7 +13,6 @@ public class BrowserDriverFactory {
         WebDriver driver = null;
         switch (browserName.toLowerCase()) {
             case "yandex":
-                // Принудительно указываем версию ChromeDriver, совместимую с Яндекс.Браузером 106 (основан на Chrome 106)
                 WebDriverManager.chromedriver().driverVersion("106.0.5249.61").setup();
                 ChromeOptions yandexOptions = new ChromeOptions();
                 yandexOptions.addArguments("--no-sandbox", "--disable-dev-shm-usage");

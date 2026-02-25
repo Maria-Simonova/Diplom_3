@@ -1,13 +1,28 @@
 package praktikum.pageobjects;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import io.qameta.allure.Step;
+import java.time.Duration;
 
 public class MainPage {
     private WebDriver driver;
+    private WebDriverWait wait;
+
+    @FindBy(xpath = "//div[./span[text()='Булки']]")
+    private WebElement bunsTab;
+
+    @FindBy(xpath = "//div[./span[text()='Соусы']]")
+    private WebElement sauceTab;
+
+    @FindBy(xpath = "//div[./span[text()='Начинки']]")
+    private WebElement fillingsTab;
 
     @FindBy(xpath = MainPageLocators.PERSONAL_ACCOUNT_BUTTON)
     private WebElement personalAccountButton;
@@ -18,17 +33,18 @@ public class MainPage {
     @FindBy(xpath = MainPageLocators.CONSTRUCTOR_BUTTON)
     private WebElement constructorButton;
 
-    @FindBy(xpath = MainPageLocators.BUNS_BUTTON)
-    private WebElement bunsButton;
+    @FindBy(xpath = "//h2[text()='Булки']")
+    private WebElement bunsSectionTitle;
 
-    @FindBy(xpath = MainPageLocators.SAUCE_BUTTON)
-    private WebElement sauceButton;
+    @FindBy(xpath = "//h2[text()='Соусы']")
+    private WebElement saucesSectionTitle;
 
-    @FindBy(xpath = MainPageLocators.FILLINGS_BUTTON)
-    private WebElement fillingsButton;
+    @FindBy(xpath = "//h2[text()='Начинки']")
+    private WebElement fillingsSectionTitle;
 
     public MainPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         PageFactory.initElements(driver, this);
     }
 
@@ -47,30 +63,70 @@ public class MainPage {
         constructorButton.click();
     }
 
-    @Step("Клик по разделу 'Булки'")
-    public void clickBunsButton() {
-        bunsButton.click();
+    @Step("Переход к разделу: {sectionName}")
+    public void navigateToSection(String sectionName) {
+        WebElement tab = getTabElement(sectionName);
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", tab);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tab);
+
+        wait.until(ExpectedConditions.attributeContains(
+                getTabLocator(sectionName),
+                "class",
+                "tab_tab_type_current__"
+        ));
     }
 
-    @Step("Клик по разделу 'Соусы'")
-    public void clickSauceButton() {
-        sauceButton.click();
+    @Step("Проверка активности секции: {sectionName}")
+    public boolean isSectionActive(String sectionName) {
+        WebElement tab = getTabElement(sectionName);
+        String classAttribute = tab.getAttribute("class");
+        return classAttribute != null && classAttribute.contains("tab_tab_type_current__");
     }
 
-    @Step("Клик по разделу 'Начинки'")
-    public void clickFillingsButton() {
-        fillingsButton.click();
+    @Step("Проверка видимости контента секции: {sectionName}")
+    public boolean isSectionContentVisible(String sectionName) {
+        WebElement sectionTitle = getSectionTitleElement(sectionName);
+        return sectionTitle.isDisplayed();
     }
 
-    public WebElement getBunsButton() {
-        return bunsButton;
+    private WebElement getTabElement(String sectionName) {
+        switch (sectionName) {
+            case "Булки":
+                return bunsTab;
+            case "Соусы":
+                return sauceTab;
+            case "Начинки":
+                return fillingsTab;
+            default:
+                throw new IllegalArgumentException("Неизвестная секция: " + sectionName);
+        }
     }
 
-    public WebElement getSauceButton() {
-        return sauceButton;
+    private By getTabLocator(String sectionName) {
+        switch (sectionName) {
+            case "Булки":
+                return By.xpath("//div[./span[text()='Булки']]");
+            case "Соусы":
+                return By.xpath("//div[./span[text()='Соусы']]");
+            case "Начинки":
+                return By.xpath("//div[./span[text()='Начинки']]");
+            default:
+                throw new IllegalArgumentException("Неизвестная секция: " + sectionName);
+        }
     }
 
-    public WebElement getFillingsButton() {
-        return fillingsButton;
+    private WebElement getSectionTitleElement(String sectionName) {
+        switch (sectionName) {
+            case "Булки":
+                return bunsSectionTitle;
+            case "Соусы":
+                return saucesSectionTitle;
+            case "Начинки":
+                return fillingsSectionTitle;
+            default:
+                throw new IllegalArgumentException("Неизвестная секция: " + sectionName);
+        }
     }
+
 }
