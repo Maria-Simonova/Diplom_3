@@ -11,8 +11,10 @@ import praktikum.pageobjects.MainPage;
 import java.util.Arrays;
 import java.util.Collection;
 import static org.junit.Assert.assertTrue;
+import io.qameta.allure.junit4.DisplayName;
 
 @RunWith(Parameterized.class)
+@DisplayName("Тесты главной страницы")
 public class MainPageTest {
     private WebDriver driver;
     private MainPage mainPage;

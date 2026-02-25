@@ -11,8 +11,10 @@ import praktikum.pageobjects.MainPage;
 import java.util.Arrays;
 import java.util.Collection;
 import static org.junit.Assert.assertTrue;
+import io.qameta.allure.junit4.DisplayName;
 
 @RunWith(Parameterized.class)
+@DisplayName("Тесты переключения по вкладкам конструктора")
 public class ConstructorPageTest {
     private WebDriver driver;
     private MainPage mainPage;
@@ -37,21 +39,24 @@ public class ConstructorPageTest {
     }
 
     @Test
-    public void testBunsButtonIsClickable() {
-        assertTrue(mainPage.getBunsButton().isDisplayed());
-        assertTrue(mainPage.getBunsButton().isEnabled());
+    public void testNavigateToBuns() {
+        mainPage.navigateToSection("Соусы");
+        assertTrue("Вкладка 'Соусы' не стала активной", mainPage.isSectionActive("Соусы"));
+
+        mainPage.navigateToSection("Булки");
+        assertTrue("Вкладка 'Булки' не стала активной после переключения", mainPage.isSectionActive("Булки"));
     }
 
     @Test
-    public void testSauceButtonIsClickable() {
-        assertTrue(mainPage.getSauceButton().isDisplayed());
-        assertTrue(mainPage.getSauceButton().isEnabled());
+    public void testNavigateToSauces() {
+        mainPage.navigateToSection("Соусы");
+        assertTrue("Вкладка 'Соусы' не стала активной", mainPage.isSectionActive("Соусы"));
     }
 
     @Test
-    public void testFillingsButtonIsClickable() {
-        assertTrue(mainPage.getFillingsButton().isDisplayed());
-        assertTrue(mainPage.getFillingsButton().isEnabled());
+    public void testNavigateToFillings() {
+        mainPage.navigateToSection("Начинки");
+        assertTrue("Вкладка 'Начинки' не стала активной", mainPage.isSectionActive("Начинки"));
     }
 
     @After

@@ -11,8 +11,10 @@ import praktikum.pageobjects.RegistrationPage;
 import java.util.Arrays;
 import java.util.Collection;
 import static org.junit.Assert.assertTrue;
+import io.qameta.allure.junit4.DisplayName;
 
 @RunWith(Parameterized.class)
+@DisplayName("Тесты регистрации")
 public class RegistrationTest {
     private WebDriver driver;
     private String browserName;

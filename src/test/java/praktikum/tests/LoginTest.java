@@ -5,14 +5,15 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import praktikum.pageobjects.*;
 import java.util.Arrays;
 import java.util.Collection;
 import static org.junit.Assert.assertTrue;
+import io.qameta.allure.junit4.DisplayName;
 
 @RunWith(Parameterized.class)
+@DisplayName("Тесты авторизации")
 public class LoginTest {
     private WebDriver driver;
     private MainPage mainPage;
